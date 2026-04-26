@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Now</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f0e0c;
+      --card: #1a1815;
+      --gold: #e8b86d;
+      --gold2: #f5d49a;
+      --zomato: #e23744;
+      --swiggy: #fc8019;
+      --text: #f0ebe3;
+      --muted: #7a7060;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    /* background texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(232,184,109,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 110%, rgba(226,55,68,0.08) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 36px;
+      animation: fadeUp 0.7s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* header */
+    .header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-ring {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+      background: var(--card);
+      box-shadow: 0 0 28px rgba(232,184,109,0.15);
+      animation: fadeUp 0.7s 0.1s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      letter-spacing: -0.3px;
+      color: var(--text);
+      animation: fadeUp 0.7s 0.15s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    .tagline {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      animation: fadeUp 0.7s 0.2s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    /* divider */
+    .divider {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: fadeUp 0.7s 0.25s cubic-bezier(.22,1,.36,1) both;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--muted), transparent);
+      opacity: 0.4;
+    }
+    .divider span {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    /* buttons */
+    .buttons {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 18px 24px;
+      border-radius: 16px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0);
+      transition: background 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn:active::after {
+      background: rgba(255,255,255,0.06);
+    }
+
+    .btn-zomato {
+      background: linear-gradient(135deg, #c72d3a 0%, #e23744 60%, #f04b58 100%);
+      box-shadow: 0 8px 32px rgba(226,55,68,0.35);
+      animation: fadeUp 0.7s 0.3s cubic-bezier(.22,1,.36,1) both;
+    }
+    .btn-zomato:hover {
+      box-shadow: 0 12px 40px rgba(226,55,68,0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-swiggy {
+      background: linear-gradient(135deg, #d96a0e 0%, #fc8019 60%, #ff9a3c 100%);
+      box-shadow: 0 8px 32px rgba(252,128,25,0.35);
+      animation: fadeUp 0.7s 0.38s cubic-bezier(.22,1,.36,1) both;
+    }
+    .btn-swiggy:hover {
+      box-shadow: 0 12px 40px rgba(252,128,25,0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .btn-text {
+      flex: 1;
+      text-align: left;
+    }
+    .btn-label {
+      font-size: 17px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+    .btn-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      margin-top: 2px;
+    }
+
+    .btn-arrow {
+      font-size: 18px;
+      color: rgba(255,255,255,0.6);
+      flex-shrink: 0;
+    }
+
+    /* footer */
+    .footer {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.3px;
+      text-align: center;
+      animation: fadeUp 0.7s 0.46s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    /* toast */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--card);
+      border: 1px solid rgba(232,184,109,0.25);
+      color: var(--text);
+      padding: 12px 22px;
+      border-radius: 100px;
+      font-size: 13px;
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      transition: transform 0.4s cubic-bezier(.22,1,.36,1);
+      z-index: 100;
+      pointer-events: none;
+    }
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="header">
+    <div class="logo-ring">🍽️</div>
+    <h1>The Bunsik</h1>
+    <p class="tagline">Order delivery straight from your favourite app</p>
+  </div>
+
+  <div class="divider"><span>choose your app</span></div>
+
+  <div class="buttons">
+    <!-- Zomato -->
+    <a class="btn btn-zomato" id="btn-zomato" href="#">
+      <div class="btn-icon">🔴</div>
+      <div class="btn-text">
+        <div class="btn-label">Order on Zomato</div>
+        <div class="btn-sub">Tap to open in app</div>
+      </div>
+      <div class="btn-arrow">›</div>
+    </a>
+
+    <!-- Swiggy -->
+    <a class="btn btn-swiggy" id="btn-swiggy" href="#">
+      <div class="btn-icon">🟠</div>
+      <div class="btn-text">
+        <div class="btn-label">Order on Swiggy</div>
+        <div class="btn-sub">Tap to open in app</div>
+      </div>
+      <div class="btn-arrow">›</div>
+    </a>
+  </div>
+
+  <p class="footer">Opens directly in the app if installed</p>
+</div>
+
+<div class="toast" id="toast">Opening app...</div>
+
+<script>
+  // ── 여기만 수정하세요 ──────────────────────────────
+  const ZOMATO_WEB  = 'https://link.zomato.com/xqzv/rshare?id=79611967305632fb';
+  const SWIGGY_WEB  = 'https://www.swiggy.com/direct/brand/536554?source=swiggy-direct&subSource=generic';
+
+  // 딥링크 스킴 (앱 설치 시 바로 열림)
+  const ZOMATO_DEEP = 'zomato://restaurant/' + extractZomatoId(ZOMATO_WEB);
+  const SWIGGY_DEEP = 'swiggy://restaurants/menu/' + extractSwiggyId(SWIGGY_WEB);
+  // ─────────────────────────────────────────────────
+
+  function extractZomatoId(url) {
+    const m = url.match(/id=([a-zA-Z0-9]+)/);
+    return m ? m[1] : '';
+  }
+  function extractSwiggyId(url) {
+    const m = url.match(/brand\/(\d+)/);
+    return m ? m[1] : '';
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function openDeepLink(deepUrl, webUrl) {
+    showToast('Opening app...');
+
+    // 인스타 인앱브라우저 감지
+    const ua = navigator.userAgent || '';
+    const isInsta = ua.includes('Instagram');
+
+    if (isInsta) {
+      // 인스타 인앱브라우저: 딥링크 iframe trick
+      const iframe = document.createElement('iframe');
+      iframe.style.display = 'none';
+      iframe.src = deepUrl;
+      document.body.appendChild(iframe);
+
+      // 앱 없으면 웹으로 fallback
+      setTimeout(() => {
+        document.body.removeChild(iframe);
+        window.location.href = webUrl;
+      }, 1500);
+    } else {
+      // 일반 브라우저: location.href로 딥링크 시도
+      window.location.href = deepUrl;
+      setTimeout(() => {
+        window.location.href = webUrl;
+      }, 1500);
+    }
+  }
+
+  document.getElementById('btn-zomato').addEventListener('click', function(e) {
+    e.preventDefault();
+    openDeepLink(ZOMATO_DEEP, ZOMATO_WEB);
+  });
+
+  document.getElementById('btn-swiggy').addEventListener('click', function(e) {
+    e.preventDefault();
+    openDeepLink(SWIGGY_DEEP, SWIGGY_WEB);
+  });
+</script>
+</body>
+</html>
